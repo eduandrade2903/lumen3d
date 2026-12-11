@@ -1,0 +1,14 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: lumen-3d-manager
+    ports:
+      - "8090:80"
+    volumes:
+      - .:/var/www/html
+    environment:
+      TZ: America/Sao_Paulo
+      LUMEN_ENV: development
+    restart: unless-stopped

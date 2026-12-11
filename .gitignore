@@ -1,0 +1,4 @@
+database/*.sqlite
+database/*.sqlite-wal
+database/*.sqlite-shm
+.env

@@ -1,0 +1,359 @@
+/* ==========================================================================
+   LUMEN 3D MANAGER — Tema Dark Luxury & Gold
+   ========================================================================== */
+
+:root {
+    --lumen-bg: #0b0d12;
+    --lumen-surface: #12161f;
+    --lumen-surface-elevated: #181e2a;
+    --lumen-surface-hover: #1f2636;
+    --lumen-border: rgba(212, 175, 55, 0.22);
+    --lumen-border-subtle: rgba(255, 255, 255, 0.08);
+
+    --lumen-gold: #d4af37;
+    --lumen-gold-bright: #e8c860;
+    --lumen-gold-muted: #9e7f24;
+    --lumen-gold-soft: rgba(212, 175, 55, 0.12);
+
+    --lumen-text: #f1f3f7;
+    --lumen-text-muted: #9aa3b2;
+
+    /* Indicadores Financeiros Semânticos */
+    --lumen-gross: #d4af37;       /* Valor Bruto — Dourado */
+    --lumen-commission: #e58e4c;  /* Comissão — Âmbar/Cobre */
+    --lumen-net: #38c984;         /* Saldo Líquido — Esmeralda */
+    --lumen-danger: #e55c6c;
+    --lumen-info: #5aa9e6;
+
+    --lumen-sidebar-width: 256px;
+    --lumen-radius: 0.75rem;
+}
+
+body.lumen-body {
+    background-color: var(--lumen-bg);
+    color: var(--lumen-text);
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+}
+
+/* Layout Shell */
+.lumen-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.lumen-sidebar {
+    width: var(--lumen-sidebar-width);
+    background: linear-gradient(180deg, #10141d 0%, #0a0c11 100%);
+    border-right: 1px solid var(--lumen-border);
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    z-index: 1020;
+    flex-shrink: 0;
+}
+
+.lumen-brand {
+    padding: 1.35rem 1.25rem;
+    border-bottom: 1px solid var(--lumen-border-subtle);
+}
+
+.lumen-brand-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--lumen-gold);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.lumen-brand-sub {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--lumen-text-muted);
+    margin-top: 0.25rem;
+}
+
+.lumen-nav-section {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--lumen-gold-muted);
+    padding: 1rem 1.25rem 0.35rem;
+}
+
+.lumen-nav .nav-link {
+    color: var(--lumen-text-muted);
+    padding: 0.62rem 1.1rem;
+    margin: 0.12rem 0.75rem;
+    border-radius: 0.55rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    transition: all 0.18s ease;
+    border: 1px solid transparent;
+}
+
+.lumen-nav .nav-link:hover {
+    color: var(--lumen-text);
+    background-color: var(--lumen-surface-hover);
+}
+
+.lumen-nav .nav-link.active {
+    color: var(--lumen-gold-bright);
+    background-color: var(--lumen-gold-soft);
+    border-color: var(--lumen-border);
+}
+
+.lumen-nav .nav-link.disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+}
+
+.lumen-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.lumen-topbar {
+    background-color: rgba(18, 22, 31, 0.9);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--lumen-border-subtle);
+    padding: 0.9rem 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.lumen-content {
+    padding: 1.75rem;
+    flex: 1;
+}
+
+/* Cards & Superfícies */
+.lumen-card {
+    background-color: var(--lumen-surface);
+    border: 1px solid var(--lumen-border-subtle);
+    border-radius: var(--lumen-radius);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+}
+
+.lumen-card-gold {
+    background: linear-gradient(145deg, #161b26 0%, #11151e 100%);
+    border: 1px solid var(--lumen-border);
+}
+
+.lumen-card-header {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--lumen-border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.lumen-card-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--lumen-gold-bright);
+    margin: 0;
+    letter-spacing: 0.02em;
+}
+
+/* Indicadores Financeiros (Bruto / Comissão / Líquido) */
+.kpi-card {
+    background-color: var(--lumen-surface);
+    border: 1px solid var(--lumen-border-subtle);
+    border-radius: var(--lumen-radius);
+    padding: 1.15rem 1.25rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.kpi-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background-color: var(--lumen-gold);
+}
+
+.kpi-card.kpi-gross::before { background-color: var(--lumen-gross); }
+.kpi-card.kpi-commission::before { background-color: var(--lumen-commission); }
+.kpi-card.kpi-net::before { background-color: var(--lumen-net); }
+.kpi-card.kpi-danger::before { background-color: var(--lumen-danger); }
+
+.kpi-label {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--lumen-text-muted);
+    margin-bottom: 0.35rem;
+}
+
+.kpi-value {
+    font-size: 1.55rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+}
+
+.text-gold { color: var(--lumen-gold) !important; }
+.text-gold-bright { color: var(--lumen-gold-bright) !important; }
+.text-gross { color: var(--lumen-gross) !important; }
+.text-commission { color: var(--lumen-commission) !important; }
+.text-net { color: var(--lumen-net) !important; }
+.text-muted-lumen { color: var(--lumen-text-muted) !important; }
+
+/* Botões */
+.btn-gold {
+    background: linear-gradient(135deg, var(--lumen-gold) 0%, #b99324 100%);
+    color: #0b0d12;
+    font-weight: 600;
+    border: none;
+}
+
+.btn-gold:hover,
+.btn-gold:focus {
+    background: linear-gradient(135deg, var(--lumen-gold-bright) 0%, var(--lumen-gold) 100%);
+    color: #0b0d12;
+}
+
+.btn-outline-gold {
+    color: var(--lumen-gold);
+    border: 1px solid var(--lumen-border);
+    background: transparent;
+}
+
+.btn-outline-gold:hover {
+    background-color: var(--lumen-gold-soft);
+    border-color: var(--lumen-gold);
+    color: var(--lumen-gold-bright);
+}
+
+/* Badges */
+.badge-gold {
+    background-color: var(--lumen-gold-soft);
+    color: var(--lumen-gold-bright);
+    border: 1px solid var(--lumen-border);
+    font-weight: 600;
+}
+
+/* Formulários & Inputs */
+.lumen-body .form-control,
+.lumen-body .form-select {
+    background-color: var(--lumen-surface-elevated);
+    border: 1px solid var(--lumen-border-subtle);
+    color: var(--lumen-text);
+}
+
+.lumen-body .form-control:focus,
+.lumen-body .form-select:focus {
+    background-color: var(--lumen-surface-elevated);
+    color: var(--lumen-text);
+    border-color: var(--lumen-gold);
+    box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.2);
+}
+
+.lumen-body .input-group-text {
+    background-color: #10141d;
+    border: 1px solid var(--lumen-border-subtle);
+    color: var(--lumen-gold);
+}
+
+input[data-mask="tnumeric"] {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+}
+
+/* Tabelas */
+.table-lumen {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--lumen-text);
+    --bs-table-border-color: var(--lumen-border-subtle);
+    --bs-table-hover-bg: rgba(212, 175, 55, 0.06);
+    margin-bottom: 0;
+}
+
+.table-lumen thead th {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--lumen-gold);
+    background-color: rgba(255, 255, 255, 0.02);
+    border-bottom: 1px solid var(--lumen-border);
+    padding: 0.8rem 1rem;
+}
+
+.table-lumen tbody td {
+    padding: 0.75rem 1rem;
+    vertical-align: middle;
+}
+
+/* Responsividade Mobile */
+@media (max-width: 991.98px) {
+    .lumen-wrapper {
+        flex-direction: column;
+    }
+
+    .lumen-sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+        border-right: none;
+        border-bottom: 1px solid var(--lumen-border);
+    }
+
+    .lumen-content {
+        padding: 1.15rem;
+    }
+}
+
+/* Layout de Impressão (Romaneio & Relatórios) */
+@media print {
+    body.lumen-body {
+        background: #ffffff !important;
+        color: #111111 !important;
+    }
+
+    .lumen-sidebar,
+    .lumen-topbar,
+    .no-print {
+        display: none !important;
+    }
+
+    .lumen-content {
+        padding: 0 !important;
+    }
+
+    .lumen-card,
+    .kpi-card {
+        background: #ffffff !important;
+        color: #111111 !important;
+        border: 1px solid #cccccc !important;
+        box-shadow: none !important;
+    }
+
+    .table-lumen,
+    .table-lumen thead th,
+    .table-lumen tbody td {
+        color: #111111 !important;
+        border-color: #cccccc !important;
+        background: #ffffff !important;
+    }
+}

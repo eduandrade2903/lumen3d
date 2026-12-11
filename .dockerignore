@@ -1,0 +1,5 @@
+.git
+database/*.sqlite
+database/*.sqlite-wal
+database/*.sqlite-shm
+estoque.md
